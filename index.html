@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JG Sport | Indumentaria Deportiva Personalizada y Banderas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#inicio" class="brand">
+      <img src="img/logo.png" alt="JG Sport Logo" class="nav-logo" />
+      <span>JG <strong>SPORT</strong></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#precios">Precios</a>
+      <a href="#talles">Guía de Talles</a>
+      <a href="#disenador">Armá tu Diseño</a>
+      <a href="#asistente" class="btn-nav">Cotizar con IA</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <img src="img/logo.png" alt="JG Sport" class="hero-logo" />
+      <span class="badge-hero">100% PERSONALIZADO A PEDIDO</span>
+      <h1>CALIDAD QUE SE VE,<br /><span>PASIÓN QUE SE LLEVA</span></h1>
+      <p>
+        Conjuntos de fútbol, camisetas, shorts/pantalones deportivos y banderas sublimadas de alta calidad para clubes, barrios y equipos.
+      </p>
+      <div class="hero-buttons">
+        <a href="#asistente" class="btn btn-primary">Armar pedido con Asistente IA</a>
+        <a href="#trabajos" class="btn btn-outline">Ver trabajos realizados</a>
+      </div>
+      <div class="condiciones-strip">
+        <div><strong>Mínimo ropa:</strong> 10 unidades</div>
+        <div><strong>Seña:</strong> 50% para iniciar</div>
+        <div><strong>Diseño:</strong> $5.000</div>
+        <div><strong>Entrega:</strong> 10 a 15 días</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajos" class="section">
+    <div class="container">
+      <h2 class="section-title">TRABAJOS <span>REALIZADOS</span></h2>
+      <p class="section-subtitle">
+        Muestras de trabajos y diseños hechos por JG Sport. Todo se fabrica personalizado según tu equipo.
+      </p>
+
+      <div class="filtros">
+        <button class="filtro-btn active" data-filtro="todos">Todos</button>
+        <button class="filtro-btn" data-filtro="camisetas">Camisetas</button>
+        <button class="filtro-btn" data-filtro="conjuntos">Conjuntos / Mockups</button>
+        <button class="filtro-btn" data-filtro="shorts">Shorts / Pantalones</button>
+        <button class="filtro-btn" data-filtro="banderas">Banderas</button>
+      </div>
+
+      <div id="galeria-grid" class="galeria-grid"></div>
+    </div>
+  </section>
+
+  <section id="precios" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">LISTA DE <span>PRECIOS</span></h2>
+      <p class="section-subtitle">Precios por unidad. En indumentaria deportiva el mínimo es de 10 unidades por pedido.</p>
+
+      <div class="precios-grid">
+        <div class="precio-card">
+          <h3>ROPA DEPORTIVA (MÍN. 10 U.)</h3>
+          <ul class="lista-precios">
+            <li><span>Conjunto Manga Corta</span><strong>$16.000</strong></li>
+            <li><span>Conjunto Manga Larga</span><strong>$20.000</strong></li>
+            <li><span>Camiseta Manga Corta</span><strong>$12.000</strong></li>
+            <li><span>Camiseta Manga Larga</span><strong>$15.000</strong></li>
+            <li><span>Short solo / Pantalón</span><strong>$8.000</strong></li>
+          </ul>
+          <div class="nota-precio">
+            ★ Talles especiales (XXXL en adelante): <strong>+$4.000</strong> por prenda.
+          </div>
+        </div>
+
+        <div class="precio-card">
+          <h3>BANDERAS SUBLIMADAS</h3>
+          <ul class="lista-precios lista-banderas">
+            <li><span>1 x 1,50 m</span><strong>$25.000</strong></li>
+            <li><span>2 x 1,50 m</span><strong>$35.000</strong></li>
+            <li><span>3 x 1,50 m</span><strong>$45.000</strong></li>
+            <li><span>4 x 1,50 m</span><strong>$55.000</strong></li>
+            <li><span>5 x 1,50 m</span><strong>$65.000</strong></li>
+            <li><span>6 x 1,50 m</span><strong>$75.000</strong></li>
+            <li><span>7 x 1,50 m</span><strong>$85.000</strong></li>
+            <li><span>8 x 1,50 m</span><strong>$95.000</strong></li>
+            <li><span>9 x 1,50 m</span><strong>$105.000</strong></li>
+            <li><span>10 x 1,50 m</span><strong>$115.000</strong></li>
+          </ul>
+          <div class="nota-precio">
+            ★ Diseños exclusivos y sublimación de alta calidad.
+          </div>
+        </div>
+      </div>
+
+      <div class="reglas-box">
+        <div class="regla-item">
+          <h4>1. Costo de Diseño</h4>
+          <p>El diseño tiene un valor de <strong>$5.000</strong>.</p>
+        </div>
+        <div class="regla-item">
+          <h4>2. Seña del 50%</h4>
+          <p>Se trabaja con <strong>50% de seña</strong> para arrancar y el resto en la entrega.</p>
+        </div>
+        <div class="regla-item">
+          <h4>3. Entrega en 10 a 15 días</h4>
+          <p>La entrega demora de <strong>10 a 15 días</strong> una vez confirmado el pedido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talles" class="section">
+    <div class="container">
+      <h2 class="section-title">GUÍA DE <span>TALLES</span></h2>
+      <p class="section-subtitle">Medidas en centímetros (Ancho x Largo).</p>
+
+      <div class="talles-layout">
+        <div class="talles-tablas">
+          <div class="talles-tabs">
+            <button class="tab-talle active" data-tabla="adultos">Adultos (S a XXXL)</button>
+            <button class="tab-talle" data-tabla="ninos">Niños / Juvenil (2 a 16)</button>
+          </div>
+
+          <table id="tabla-adultos" class="tabla-medidas">
+            <thead>
+              <tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>XXXL</strong></td><td>64</td><td>88</td></tr>
+              <tr><td><strong>XXL</strong></td><td>61</td><td>84</td></tr>
+              <tr><td><strong>XL</strong></td><td>59</td><td>81</td></tr>
+              <tr><td><strong>L</strong></td><td>56</td><td>77</td></tr>
+              <tr><td><strong>M</strong></td><td>54</td><td>74</td></tr>
+              <tr><td><strong>S</strong></td><td>52</td><td>72</td></tr>
+            </tbody>
+          </table>
+
+          <table id="tabla-ninos" class="tabla-medidas hidden">
+            <thead>
+              <tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>16</strong></td><td>49</td><td>68</td></tr>
+              <tr><td><strong>14</strong></td><td>47</td><td>65</td></tr>
+              <tr><td><strong>12</strong></td><td>45</td><td>62</td></tr>
+              <tr><td><strong>10</strong></td><td>43</td><td>59</td></tr>
+              <tr><td><strong>8</strong></td><td>41</td><td>56</td></tr>
+              <tr><td><strong>6</strong></td><td>39</td><td>53</td></tr>
+              <tr><td><strong>4</strong></td><td>37</td><td>51</td></tr>
+              <tr><td><strong>2</strong></td><td>35</td><td>48</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="talles-imagen">
+          <img src="img/medidas.png" alt="Medidas de camisetas JG Sport" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="disenador" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">ARMÁ TU <span>BOCETO</span></h2>
+      <p class="section-subtitle">Probá colores y estilos para tu equipo y pasale la idea a la IA para cotizar.</p>
+
+      <div class="disenador-box">
+        <div class="preview-camiseta">
+          <svg id="svg-kit" viewBox="0 0 300 340" width="260" height="300">
+            <path id="shirt-base" d="M75,40 L115,25 Q150,42 185,25 L225,40 L265,95 L235,120 L215,95 L215,220 L85,220 L85,95 L65,120 L35,95 Z" fill="#111111" stroke="#444" stroke-width="2"/>
+            <g id="shirt-pattern"></g>
+            <path id="shirt-collar" d="M115,25 Q150,45 185,25 Q150,55 115,25 Z" fill="#dc2626"/>
+            <path id="short-base" d="M90,230 L210,230 L225,325 L160,325 L150,285 L140,325 L75,325 Z" fill="#111111" stroke="#444" stroke-width="2"/>
+            <rect id="short-trim" x="77" y="315" width="62" height="8" fill="#dc2626"/>
+            <rect id="short-trim-2" x="161" y="315" width="62" height="8" fill="#dc2626"/>
+            <text id="preview-team" x="150" y="105" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="14" font-weight="bold">MI EQUIPO</text>
+            <text id="preview-num" x="150" y="165" text-anchor="middle" fill="#facc15" font-family="Arial Black, sans-serif" font-size="44" font-weight="bold">10</text>
+          </svg>
+        </div>
+
+        <div class="controles-diseno">
+          <label>Estilo de camiseta:
+            <select id="design-style">
+              <option value="lisa">Lisa clásica</option>
+              <option value="bastones">Bastones verticales</option>
+              <option value="banda">Banda cruzada</option>
+              <option value="franja">Franja central</option>
+            </select>
+          </label>
+
+          <div class="colores-row">
+            <label>Color Principal <input type="color" id="color-main" value="#111111" /></label>
+            <label>Color Secundario <input type="color" id="color-sec" value="#dc2626" /></label>
+            <label>Color Short <input type="color" id="color-short" value="#111111" /></label>
+            <label>Color Texto/N° <input type="color" id="color-text" value="#facc15" /></label>
+          </div>
+
+          <div class="textos-row">
+            <input type="text" id="input-team" placeholder="Nombre del equipo o sponsor" maxlength="18" value="MI EQUIPO" />
+            <input type="text" id="input-num" placeholder="N°" maxlength="2" value="10" />
+          </div>
+
+          <button id="btn-enviar-diseno-ia" class="btn btn-primary">Cotizar este diseño con la IA</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="asistente" class="section">
+    <div class="container">
+      <h2 class="section-title">ASISTENTE IA <span>JG SPORT</span></h2>
+      <p class="section-subtitle">
+        Consultá dudas o pedí tu presupuesto y dejá listo el mensaje para mandar por WhatsApp.
+      </p>
+
+      <div class="chat-container">
+        <div id="chat-messages" class="chat-messages">
+          <div class="msg msg-bot">
+            ¡Hola! Soy el asistente de <strong>JG Sport</strong>. Decime qué necesitás (conjuntos, camisetas, shorts/pantalones o banderas), cantidades y si necesitás diseño, así te calculo el precio y te preparo el mensaje para WhatsApp.
+          </div>
+        </div>
+
+        <div id="wa-action-box" class="wa-action-box hidden">
+          <p>¡Mensaje listo para enviar por WhatsApp!</p>
+          <div class="wa-buttons">
+            <a id="wa-link-1" href="#" target="_blank" class="btn-wa">WhatsApp 1 (11 6861-5967)</a>
+            <a id="wa-link-2" href="#" target="_blank" class="btn-wa btn-wa-alt">WhatsApp 2 (11 3483-9069)</a>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input type="text" id="chat-input" placeholder="Escribí tu consulta o pedido acá..." required />
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="img/logo.png" alt="JG Sport" class="footer-logo" />
+    <p>JG Sport — Indumentaria Deportiva Personalizada & Banderas Sublimadas</p>
+    <p class="footer-phones">WhatsApp: 11 6861-5967 / 11 3483-9069</p>
+  </footer>
+
+  <div id="modal-foto" class="modal hidden">
+    <div class="modal-content">
+      <span id="modal-close" class="modal-close">&times;</span>
+      <img id="modal-img" src="" alt="" />
+      <h3 id="modal-title"></h3>
+      <button id="modal-cotizar" class="btn btn-primary">Consultar algo similar en la IA</button>
+    </div>
+  </div>
+
+  <script src="galeria.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
