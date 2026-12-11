@@ -9,7 +9,7 @@
   --red-hover: #dc2626;
   --yellow: #facc15;
   --wa: #22c55e;
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lift: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -28,6 +28,7 @@ body {
   color: var(--text);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, .brand-name {
@@ -41,10 +42,18 @@ h1, h2, h3, .brand-name {
   margin: 0 auto;
 }
 
+.hover-lift {
+  transition: transform 0.25s var(--ease-lift), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
 @keyframes cardEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -102,6 +111,7 @@ h1, h2, h3, .brand-name {
 .skip-intro:hover {
   border-color: var(--yellow);
   color: var(--yellow);
+  transform: translateY(-2px);
 }
 
 /* NAVBAR */
@@ -153,11 +163,12 @@ h1, h2, h3, .brand-name {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s var(--ease-lift);
 }
 
 .nav-links a:hover {
   color: var(--text);
+  transform: translateY(-2px);
 }
 
 .nav-links a.nav-cta {
@@ -232,7 +243,11 @@ h1, h2, h3, .brand-name {
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.22s var(--ease-lift), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
 }
 
 .btn-red {
@@ -274,9 +289,11 @@ h1, h2, h3, .brand-name {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  transition: transform 0.2s var(--ease-lift), border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-mini:hover {
+  transform: translateY(-2px);
   border-color: var(--yellow);
   color: var(--yellow);
 }
@@ -327,7 +344,7 @@ h1, h2, h3, .brand-name {
 }
 
 .section-head {
-  max-width: 660px;
+  max-width: 680px;
   margin-bottom: 34px;
 }
 
@@ -363,12 +380,13 @@ h1, h2, h3, .brand-name {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s var(--ease-lift), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .filtro-btn:hover {
   color: var(--text);
   border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
 }
 
 .filtro-btn.active {
@@ -394,12 +412,14 @@ h1, h2, h3, .brand-name {
   border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
-  animation: cardEnter 0.3s var(--ease-smooth) backwards;
-  transition: border-color 0.2s ease;
+  animation: cardEnter 0.3s var(--ease-lift) backwards;
+  transition: transform 0.25s var(--ease-lift), border-color 0.22s ease, box-shadow 0.25s ease;
 }
 
 .trabajo-card:hover {
+  transform: translateY(-5px);
   border-color: rgba(250, 204, 21, 0.55);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
 }
 
 .trabajo-card img {
@@ -445,6 +465,10 @@ h1, h2, h3, .brand-name {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 22px;
+}
+
+.panel:hover {
+  border-color: rgba(250, 204, 21, 0.35);
 }
 
 .panel-header {
@@ -520,7 +544,11 @@ h1, h2, h3, .brand-name {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s var(--ease-lift), background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-talle:hover {
+  transform: translateY(-2px);
 }
 
 .tab-talle.active {
@@ -536,7 +564,6 @@ h1, h2, h3, .brand-name {
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
-  transition: opacity 0.2s ease;
 }
 
 .tabla-medidas th,
@@ -554,10 +581,15 @@ h1, h2, h3, .brand-name {
   background: var(--surface-2);
 }
 
+.talles-ref {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
 .talles-ref img {
   width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--line);
+  display: block;
 }
 
 /* BOCETO FRENTE Y ESPALDA */
@@ -570,12 +602,14 @@ h1, h2, h3, .brand-name {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 24px;
+  overflow: hidden;
 }
 
 .preview-column {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .vistas-boceto {
@@ -592,6 +626,13 @@ h1, h2, h3, .brand-name {
   display: flex;
   flex-direction: column;
   align-items: center;
+  overflow: hidden;
+}
+
+.vista-card svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 .vista-label {
@@ -648,6 +689,7 @@ h1, h2, h3, .brand-name {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .dos-cols {
@@ -672,6 +714,7 @@ h1, h2, h3, .brand-name {
   border-radius: 8px;
   padding: 9px 11px;
   font-size: 0.88rem;
+  width: 100%;
 }
 
 .controles-box select:focus,
@@ -800,10 +843,12 @@ h1, h2, h3, .brand-name {
   font-size: 0.84rem;
   padding: 8px 14px;
   border-radius: 7px;
+  transition: transform 0.2s var(--ease-lift), background-color 0.2s ease;
 }
 
 .wa-links a:hover {
   background: #4ade80;
+  transform: translateY(-2px);
 }
 
 .chat-form {
@@ -844,6 +889,7 @@ h1, h2, h3, .brand-name {
 
 .wa-float:hover {
   background: #4ade80;
+  transform: translateY(-4px);
 }
 
 /* FOOTER & MODAL */

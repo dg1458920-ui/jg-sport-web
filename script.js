@@ -18,7 +18,7 @@ if (skipIntroBtn) {
   skipIntroBtn.addEventListener("click", cerrarIntro);
 }
 
-// 2. NAVEGACIÓN SUAVE Y CONTROLADA
+// 2. NAVEGACIÓN SUAVE
 function irASeccion(id) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -126,7 +126,7 @@ document.getElementById("modal-cotizar").addEventListener("click", () => {
 
 renderGaleria("todos", false);
 
-// 4. TALLES (CAMBIO LIMPIO SIN TIRONES)
+// 4. TALLES
 document.querySelectorAll(".tab-talle").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-talle").forEach((b) => b.classList.remove("active"));
@@ -136,7 +136,7 @@ document.querySelectorAll(".tab-talle").forEach((btn) => {
   });
 });
 
-// 5. BOCETO FRENTE Y ESPALDA + ALTA RESOLUCIÓN PNG
+// 5. BOCETO FRENTE Y ESPALDA (NOMBRE Y NÚMERO EN ESPALDA)
 const sleeveSelect = document.getElementById("design-sleeve");
 const collarSelect = document.getElementById("design-collar");
 const styleSelect = document.getElementById("design-style");
@@ -231,15 +231,12 @@ function actualizarBoceto() {
   const textoNombre = (inputTeam.value || "MI EQUIPO").toUpperCase();
   const textoNum = inputNum.value || "10";
 
-  const fNombre = document.getElementById("f-text-nombre");
   const eNombre = document.getElementById("e-text-nombre");
   const eNum = document.getElementById("e-text-num");
 
-  fNombre.textContent = llevaNombre ? textoNombre : "";
   eNombre.textContent = llevaNombre ? textoNombre : "";
   eNum.textContent = llevaNum ? textoNum : "";
 
-  fNombre.setAttribute("fill", colorText.value);
   eNombre.setAttribute("fill", colorText.value);
   eNum.setAttribute("fill", colorText.value);
   document.getElementById("f-crest").setAttribute("fill", colorText.value);
@@ -266,7 +263,7 @@ if (inputDisenoPropio) {
     reader.onload = () => {
       disenoPropioDataUrl = String(reader.result || "");
       customUploadImg.src = disenoPropioDataUrl;
-      customUploadName.textContent = `Archivo: ${disenoPropioNombre}`;
+      customUploadName.textContent = `Imagen: ${disenoPropioNombre}`;
       customUploadBox.classList.remove("hidden");
     };
     reader.readAsDataURL(file);
@@ -328,7 +325,7 @@ async function descargarImagenBocetoAltaCalidad() {
     const llevaNombreTxt = hasNameSelect.value === "si" ? `Sí ("${inputTeam.value || "MI EQUIPO"}")` : "No";
     const llevaNumTxt = hasNumSelect.value === "si" ? `Sí (ej. ${inputNum.value || "10"})` : "No";
     ctx.fillText(
-      `Manga: ${sleeveSelect.value}  |  Cuello: ${collarSelect.value}  |  Estilo: ${styleSelect.value}  |  Nombre: ${llevaNombreTxt}  |  Número: ${llevaNumTxt}`,
+      `Manga: ${sleeveSelect.value}  |  Cuello: ${collarSelect.value}  |  Estilo: ${styleSelect.value}  |  Nombre atrás: ${llevaNombreTxt}  |  Número atrás: ${llevaNumTxt}`,
       56,
       106
     );
@@ -336,12 +333,11 @@ async function descargarImagenBocetoAltaCalidad() {
     ctx.fillStyle = "#a1a1aa";
     ctx.font = "19px Arial, sans-serif";
     ctx.fillText(
-      "Nota: idea visual de referencia. Si lleva número y nombre, confirmar cantidad y talles correspondientes.",
+      "Nota: idea visual de referencia. Si lleva número y nombre, aclarar con los talles. XXXL+: +$4.000 por conjunto/prenda. Diseño: $5.000.",
       56,
       138
     );
 
-    // Recuadros limpios para Frente y Espalda
     ctx.fillStyle = "#111114";
     ctx.fillRect(56, 168, 720, 790);
     ctx.fillRect(824, 168, 720, 790);
@@ -361,7 +357,7 @@ async function descargarImagenBocetoAltaCalidad() {
         ctx.fillRect(56, 972, 1488, 54);
         ctx.fillStyle = "#facc15";
         ctx.font = "bold 18px Arial, sans-serif";
-        ctx.fillText(`Diseño / referencia subida por el cliente: ${disenoPropioNombre}`, 76, 1005);
+        ctx.fillText(`Imagen de referencia subida: ${disenoPropioNombre}`, 76, 1005);
         ctx.drawImage(refImg, 1460, 976, 46, 46);
         guardarCanvasPng(canvas);
       };
@@ -388,20 +384,19 @@ if (btnBajarPedido) {
   btnBajarPedido.addEventListener("click", descargarImagenBocetoAltaCalidad);
 }
 
-// Al tocar "Consultar idea con la IA", NO asume cantidad ni cierra pedido: manda idea y pide que le pregunten
 document.getElementById("btn-enviar-diseno-ia").addEventListener("click", () => {
   const llevaNombre = hasNameSelect.value === "si" ? `sí ("${inputTeam.value || "MI EQUIPO"}")` : "no";
   const llevaNum = hasNumSelect.value === "si" ? `sí (ej. ${inputNum.value || "10"})` : "no";
-  const refTxt = disenoPropioNombre ? ` y subí mi propio diseño (${disenoPropioNombre})` : "";
+  const refTxt = disenoPropioNombre ? ` y subí imagen de referencia (${disenoPropioNombre})` : "";
 
-  const msg = `Armé una idea visual en el boceto (frente y espalda): manga ${sleeveSelect.value}, cuello ${collarSelect.value}, estilo ${styleSelect.value}, colores base ${colorMain.value}, detalles ${colorSec.value}, short ${colorShort.value}, texto ${colorText.value}; ¿lleva nombre? ${llevaNombre}; ¿lleva número? ${llevaNum}${refTxt}. Todavía no cerré cantidad ni tipo de prenda: preguntame qué quiero hacer y qué datos necesitás.`;
+  const msg = `Armé una idea visual en el boceto (frente y espalda): manga ${sleeveSelect.value}, cuello ${collarSelect.value}, estilo ${styleSelect.value}, colores base ${colorMain.value}, detalles ${colorSec.value}, short ${colorShort.value}, texto ${colorText.value}; ¿lleva nombre atrás? ${llevaNombre}; ¿lleva número atrás? ${llevaNum}${refTxt}. Todavía no cerré cantidad ni tipo de prenda: preguntame qué quiero hacer y qué datos necesitás.`;
   irASeccion("asistente");
   enviarMensajeIA(msg);
 });
 
 actualizarBoceto();
 
-// 6. CHAT CON RESPALDO QUE PREGUNTA EN VEZ DE ASUMIR PEDIDO CERRADO
+// 6. CHAT CON RESPALDO LOCAL (DISEÑO SIEMPRE $5.000 Y XXXL+ +$4.000 POR CONJUNTO/PRENDA)
 const chatMessages = document.getElementById("chat-messages");
 const chatForm = document.getElementById("chat-form");
 const chatInput = document.getElementById("chat-input");
@@ -440,13 +435,13 @@ function cotizarRespaldoLocal(texto) {
 1. ¿Querés hacer conjunto, solo camiseta/remera, solo pantalón/short o bandera?
 2. Si es ropa, ¿preferís manga corta o manga larga?
 3. ¿Cuántas unidades son? (Mínimo 10 unidades en ropa deportiva).
-4. ¿Querés que lleven número y nombre? Si llevan, hay que aclararlo junto con los talles de cada prenda (y si hay XXXL o más, llevan +$4.000).
-5. ¿Ya tenés diseño propio o necesitás diseño ($5.000)?
+4. ¿Querés que lleven número y nombre? Si llevan, aclaralo junto con los talles de cada prenda.
+5. Recordá: los talles especiales (XXXL o más) llevan +$4.000 por cada conjunto o prenda, y armar el diseño siempre sale $5.000.
 
 [PEDIDO_WA]hola, quiero hacer un conjunto[/PEDIDO_WA]`;
   }
 
-  const diseno = limpio.includes("diseño propio") || limpio.includes("ya tengo diseño") ? 0 : 5000;
+  const diseno = 5000;
   const esRopa = !limpio.includes("bandera");
   const avisoMinimo = esRopa && cant < 10
     ? `Recordá que en ropa deportiva el mínimo es de 10 unidades (cálculo orientativo sobre ${cant} u.).\n`
@@ -455,20 +450,20 @@ function cotizarRespaldoLocal(texto) {
   const subtotal = cant * unitario;
   const total = subtotal + diseno;
   const sena = total * 0.5;
-  const disenoTxt = diseno === 0 ? "Sin costo (diseño propio)" : formatoPesos(diseno);
 
   return `${avisoMinimo}Referencia calculada (${cant} ${tipoPrenda} a ${formatoPesos(unitario)} c/u):
 • Prendas: ${formatoPesos(subtotal)}
-• Diseño: ${disenoTxt}
-• Total estimado: ${formatoPesos(total)}
+• Diseño: ${formatoPesos(diseno)}
+• Total estimado: ${formatoPesos(total)} (si hay talles XXXL+, sumá +$4.000 por cada conjunto/prenda)
 • Seña (50%): ${formatoPesos(sena)}
 • Entrega: 10 a 15 días
 
-¿Querés manga corta o manga larga? También decime si querés número y nombre (aclarando con los talles de cada prenda) y si necesitás diseño ($5.000) o ya tenés diseño propio.
+¿Querés manga corta o manga larga? Decime también si lleva número y nombre (aclarando con los talles) y si hay talles especiales XXXL+.
 
 [PEDIDO_WA]hola, quiero hacer un conjunto
 - Detalle: ${cant} ${tipoPrenda}
-- Total estimado: ${formatoPesos(total)} (Seña 50%: ${formatoPesos(sena)})
+- Diseño: $5.000
+- Total estimado base: ${formatoPesos(total)} (Seña 50%: ${formatoPesos(sena)}) + adicionales XXXL+ si aplican
 - Entrega: 10 a 15 días
 - Aclarar talles y si lleva número/nombre[/PEDIDO_WA]`;
 }
