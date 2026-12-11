@@ -143,7 +143,7 @@
             <button class="tab-talle" type="button" data-tabla="ninos">Numerados (2–16)</button>
           </div>
 
-          <table id="tabla-adultos" class="tabla-medidas">
+          <table id="tabla-adultos" class="tabla-medidas tabla-animada">
             <thead><tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr></thead>
             <tbody>
               <tr><td><strong>XXXL</strong></td><td>64</td><td>88</td></tr>
@@ -155,7 +155,7 @@
             </tbody>
           </table>
 
-          <table id="tabla-ninos" class="tabla-medidas hidden">
+          <table id="tabla-ninos" class="tabla-medidas tabla-animada hidden">
             <thead><tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr></thead>
             <tbody>
               <tr><td><strong>16</strong></td><td>49</td><td>68</td></tr>
@@ -177,49 +177,134 @@
     </div>
   </section>
 
-  <!-- BOCETO INTERACTIVO -->
+  <!-- BOCETO INTERACTIVO MEJORADO + DISEÑO PROPIO -->
   <section id="disenador" class="section section-surface">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">PRUEBA RÁPIDA</p>
-        <h2>ARMÁ TU BOCETO</h2>
-        <p>Combiná colores y estilos para pasarle una referencia clara al asistente.</p>
+        <p class="eyebrow">BOCETO Y DISEÑO PROPIO</p>
+        <h2>ARMÁ TU CONJUNTO O MANDÁ TU DISEÑO</h2>
+        <p>
+          No tenés que limitarte al boceto: podés armar una vista previa acá o <strong>subir tu propio diseño / referencia</strong> para mandárselo a JG Sports.
+        </p>
       </div>
 
       <div class="disenador-grid">
-        <div class="preview-box">
-          <svg id="svg-kit" viewBox="0 0 300 340" width="250" height="290">
-            <path id="shirt-base" d="M75,40 L115,25 Q150,42 185,25 L225,40 L265,95 L235,120 L215,95 L215,220 L85,220 L85,95 L65,120 L35,95 Z" fill="#141414" stroke="#333" stroke-width="2" />
-            <g id="shirt-pattern"></g>
-            <path id="shirt-collar" d="M115,25 Q150,45 185,25 Q150,55 115,25 Z" fill="#ef4444" />
-            <path id="short-base" d="M90,230 L210,230 L225,325 L160,325 L150,285 L140,325 L75,325 Z" fill="#141414" stroke="#333" stroke-width="2" />
-            <rect id="short-trim" x="77" y="315" width="62" height="8" fill="#ef4444" />
-            <rect id="short-trim-2" x="161" y="315" width="62" height="8" fill="#ef4444" />
-            <text id="preview-team" x="150" y="105" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="800" letter-spacing="1">MI EQUIPO</text>
-            <text id="preview-num" x="150" y="166" text-anchor="middle" fill="#facc15" font-family="Barlow Condensed, sans-serif" font-size="48" font-weight="800">10</text>
-          </svg>
+        <div class="preview-column">
+          <div class="preview-box">
+            <svg id="svg-kit" viewBox="0 0 320 360" width="270" height="310">
+              <defs>
+                <linearGradient id="grad-kit" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop id="grad-stop-1" offset="0%" stop-color="#141414" />
+                  <stop id="grad-stop-2" offset="100%" stop-color="#ef4444" />
+                </linearGradient>
+                <pattern id="pat-rayas" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+                  <rect width="7" height="18" fill="rgba(255,255,255,0.14)" />
+                </pattern>
+              </defs>
+
+              <!-- Sombra sutil de apoyo -->
+              <ellipse cx="160" cy="342" rx="88" ry="8" fill="rgba(0,0,0,0.45)" />
+
+              <!-- Manga izquierda y derecha (dinámicas según corta o larga) -->
+              <path id="sleeve-left" d="M82,46 L36,96 L64,122 L92,94 Z" fill="#141414" stroke="#2c2c34" stroke-width="2" />
+              <path id="sleeve-right" d="M238,46 L284,96 L256,122 L228,94 Z" fill="#141414" stroke="#2c2c34" stroke-width="2" />
+              <path id="cuff-left" d="M36,96 L48,108 L64,122 L53,111 Z" fill="#ef4444" />
+              <path id="cuff-right" d="M284,96 L272,108 L256,122 L267,111 Z" fill="#ef4444" />
+
+              <!-- Cuerpo de camiseta -->
+              <path id="shirt-base" d="M82,46 L122,30 Q160,48 198,30 L238,46 L228,228 L92,228 Z" fill="#141414" stroke="#2c2c34" stroke-width="2" />
+
+              <!-- Patrones y detalles -->
+              <g id="shirt-pattern"></g>
+              <path id="shirt-overlay-pat" d="M82,46 L122,30 Q160,48 198,30 L238,46 L228,228 L92,228 Z" fill="url(#pat-rayas)" opacity="0" pointer-events="none" />
+
+              <!-- Escudo / marca sutil en pecho izquierdo -->
+              <circle id="crest-badge" cx="192" cy="84" r="9" fill="#facc15" stroke="#09090b" stroke-width="1.5" />
+
+              <!-- Cuello -->
+              <path id="shirt-collar" d="M122,30 Q160,52 198,30 Q160,64 122,30 Z" fill="#ef4444" stroke="#09090b" stroke-width="1.5" />
+
+              <!-- Short -->
+              <path id="short-base" d="M96,238 L224,238 L238,332 L170,332 L160,290 L150,332 L82,332 Z" fill="#141414" stroke="#2c2c34" stroke-width="2" />
+              <rect id="short-band" x="96" y="238" width="128" height="10" fill="#27272a" opacity="0.7" />
+              <rect id="short-trim-1" x="84" y="322" width="64" height="9" fill="#ef4444" />
+              <rect id="short-trim-2" x="172" y="322" width="64" height="9" fill="#ef4444" />
+
+              <!-- Textos -->
+              <text id="preview-team" x="150" y="114" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">MI EQUIPO</text>
+              <text id="preview-num" x="150" y="174" text-anchor="middle" fill="#facc15" font-family="Barlow Condensed, sans-serif" font-size="50" font-weight="800">10</text>
+            </svg>
+          </div>
+
+          <!-- Vista previa de diseño propio subido -->
+          <div id="custom-upload-preview" class="custom-upload-box hidden">
+            <img id="custom-upload-img" src="" alt="Diseño propio subido" />
+            <div class="custom-upload-meta">
+              <strong id="custom-upload-name">Diseño propio cargado</strong>
+              <span>Se incluirá como referencia en el pedido.</span>
+            </div>
+            <button id="btn-quitar-diseno" type="button" class="btn-mini">Quitar</button>
+          </div>
         </div>
 
         <div class="controles-box">
-          <label>Estilo
-            <select id="design-style">
-              <option value="lisa">Lisa</option>
-              <option value="bastones">Bastones verticales</option>
-              <option value="banda">Banda cruzada</option>
-              <option value="franja">Franja central</option>
-            </select>
-          </label>
+          <div class="dos-cols">
+            <label>Manga
+              <select id="design-sleeve">
+                <option value="corta">Manga corta</option>
+                <option value="larga">Manga larga</option>
+              </select>
+            </label>
+            <label>Cuello
+              <select id="design-collar">
+                <option value="redondo">Cuello redondo</option>
+                <option value="v">Cuello en V</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="dos-cols">
+            <label>Estilo / Corte
+              <select id="design-style">
+                <option value="lisa">Lisa limpia</option>
+                <option value="bastones">Bastones verticales</option>
+                <option value="banda">Banda cruzada</option>
+                <option value="franja">Franja central</option>
+                <option value="bicolor">Mitades bicolor</option>
+                <option value="degrade">Degradado moderno</option>
+              </select>
+            </label>
+            <label>Textura extra
+              <select id="design-texture">
+                <option value="ninguna">Sin textura</option>
+                <option value="diagonal">Rayas diagonales</option>
+              </select>
+            </label>
+          </div>
+
           <div class="colores-grid">
             <label>Camiseta <input type="color" id="color-main" value="#141414" /></label>
-            <label>Detalles <input type="color" id="color-sec" value="#ef4444" /></label>
+            <label>Detalles / Cuello <input type="color" id="color-sec" value="#ef4444" /></label>
             <label>Short <input type="color" id="color-short" value="#141414" /></label>
-            <label>Números <input type="color" id="color-text" value="#facc15" /></label>
+            <label>Números / Escudo <input type="color" id="color-text" value="#facc15" /></label>
           </div>
+
           <div class="textos-grid">
-            <input type="text" id="input-team" placeholder="Nombre del equipo" maxlength="18" value="MI EQUIPO" />
+            <input type="text" id="input-team" placeholder="Nombre del equipo o sponsor" maxlength="18" value="MI EQUIPO" />
             <input type="text" id="input-num" placeholder="N°" maxlength="2" value="10" />
           </div>
-          <button id="btn-enviar-diseno-ia" type="button" class="btn btn-red">Enviar boceto a la IA</button>
+
+          <div class="upload-row">
+            <label class="upload-label" for="input-diseno-propio">
+              Subir diseño propio o imagen de referencia (JPG / PNG)
+            </label>
+            <input type="file" id="input-diseno-propio" accept="image/*" />
+          </div>
+
+          <div class="acciones-boceto">
+            <button id="btn-descargar-boceto" type="button" class="btn btn-ghost">Descargar imagen del boceto</button>
+            <button id="btn-enviar-diseno-ia" type="button" class="btn btn-red">Cotizar y armar pedido</button>
+          </div>
         </div>
       </div>
     </div>
@@ -231,26 +316,29 @@
       <div class="section-head">
         <p class="eyebrow">CONSULTAS Y PRESUPUESTOS</p>
         <h2>ASISTENTE JG SPORTS</h2>
-        <p>Preguntá dudas, calculá totales y dejá armado el mensaje directo para WhatsApp.</p>
+        <p>Te guía paso a paso (manga corta/larga, cantidades, talles y diseño) y arma un resumen claro para tu papá por WhatsApp.</p>
       </div>
 
       <div class="chat-box">
         <div id="chat-messages" class="chat-messages">
           <div class="msg msg-bot">
-            Hola, soy el asistente de <strong>JG Sports</strong>. Contame qué necesitás (conjuntos, camisetas, pantalones/shorts o banderas), cantidades y si necesitás diseño.
+            Hola, soy el asistente de <strong>JG Sports</strong>. Contame qué querés hacer (conjuntos, camisetas, pantalones/shorts o banderas). Si querés empezar por conjuntos, decime: <strong>¿querés que sea manga corta o manga larga?</strong> ¿Cuántos son y tenés diseño propio o necesitás diseño ($5.000)?
           </div>
         </div>
 
         <div id="wa-action-box" class="wa-box hidden">
-          <span>Mensaje listo para enviar:</span>
+          <div class="wa-summary-head">
+            <span>Pedido listo para enviar a JG Sports (adjuntá la imagen del boceto si la descargaste):</span>
+            <button id="btn-bajar-imagen-pedido" type="button" class="btn-mini">Descargar imagen</button>
+          </div>
           <div class="wa-links">
-            <a id="wa-link-1" href="https://wa.me/5491168615967?text=hola%2C%20quiero%20hacer%20un%20conjunto" target="_blank" rel="noopener noreferrer">WhatsApp 11 6861-5967</a>
-            <a id="wa-link-2" href="https://wa.me/5491134839069?text=hola%2C%20quiero%20hacer%20un%20conjunto" target="_blank" rel="noopener noreferrer">WhatsApp 11 3483-9069</a>
+            <a id="wa-link-1" href="https://wa.me/5491168615967?text=hola%2C%20quiero%20hacer%20un%20conjunto" target="_blank" rel="noopener noreferrer">Enviar a 11 6861-5967</a>
+            <a id="wa-link-2" href="https://wa.me/5491134839069?text=hola%2C%20quiero%20hacer%20un%20conjunto" target="_blank" rel="noopener noreferrer">Enviar a 11 3483-9069</a>
           </div>
         </div>
 
         <form id="chat-form" class="chat-form">
-          <input type="text" id="chat-input" placeholder="Ej: quiero hacer conjuntos para mi equipo somos 11..." required />
+          <input type="text" id="chat-input" placeholder="Ej: quiero hacer conjuntos manga corta, somos 11..." required />
           <button type="submit" class="btn btn-red">Enviar</button>
         </form>
       </div>
