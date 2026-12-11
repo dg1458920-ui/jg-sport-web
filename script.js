@@ -18,7 +18,23 @@ if (skipIntroBtn) {
   skipIntroBtn.addEventListener("click", cerrarIntro);
 }
 
-// 2. GALERÍA CON TRANSICIÓN SUAVE ENTRE FILTROS
+// 2. NAVEGACIÓN SUAVE Y CONTROLADA
+function irASeccion(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.querySelectorAll("[data-scroll]").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    const targetId = el.getAttribute("data-scroll");
+    if (!targetId) return;
+    if (el.tagName === "A") e.preventDefault();
+    irASeccion(targetId);
+  });
+});
+
+// 3. GALERÍA
 const galeriaGrid = document.getElementById("galeria-grid");
 const galeriaVacia = document.getElementById("galeria-vacia");
 const modal = document.getElementById("modal-foto");
@@ -47,7 +63,7 @@ function pintarTarjetas(filtro) {
     const card = document.createElement("article");
     card.className = "trabajo-card";
     card.dataset.categoria = item.categoria;
-    card.style.animationDelay = `${Math.min(idx * 25, 250)}ms`;
+    card.style.animationDelay = `${Math.min(idx * 20, 200)}ms`;
     const etiqueta = ETIQUETAS_CAT[item.categoria] || item.categoria;
 
     card.innerHTML = `
@@ -87,7 +103,7 @@ function renderGaleria(filtro = "todos", animarCambio = false) {
   filtroTimer = setTimeout(() => {
     pintarTarjetas(filtro);
     galeriaGrid.classList.remove("is-switching");
-  }, 150);
+  }, 140);
 }
 
 document.querySelectorAll(".filtro-btn").forEach((btn) => {
@@ -104,13 +120,13 @@ modal.addEventListener("click", (e) => {
 });
 document.getElementById("modal-cotizar").addEventListener("click", () => {
   modal.classList.add("hidden");
-  document.getElementById("asistente").scrollIntoView({ behavior: "smooth" });
-  enviarMensajeIA(`Hola, vi "${trabajoSeleccionado}". ¿Cuánto saldría hacer algo similar?`);
+  irASeccion("asistente");
+  enviarMensajeIA(`Vi "${trabajoSeleccionado}" en la galería. ¿Me ayudás a cotizar algo similar? Preguntame qué prenda, manga, cantidad, talles y diseño necesito.`);
 });
 
 renderGaleria("todos", false);
 
-// 3. TALLES
+// 4. TALLES (CAMBIO LIMPIO SIN TIRONES)
 document.querySelectorAll(".tab-talle").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-talle").forEach((b) => b.classList.remove("active"));
@@ -120,11 +136,13 @@ document.querySelectorAll(".tab-talle").forEach((btn) => {
   });
 });
 
-// 4. BOCETO MEJORADO + DISEÑO PROPIO + DESCARGA DE IMAGEN PNG PARA TU PAPÁ
+// 5. BOCETO FRENTE Y ESPALDA + ALTA RESOLUCIÓN PNG
 const sleeveSelect = document.getElementById("design-sleeve");
 const collarSelect = document.getElementById("design-collar");
 const styleSelect = document.getElementById("design-style");
 const textureSelect = document.getElementById("design-texture");
+const hasNameSelect = document.getElementById("design-has-name");
+const hasNumSelect = document.getElementById("design-has-num");
 const colorMain = document.getElementById("color-main");
 const colorSec = document.getElementById("color-sec");
 const colorShort = document.getElementById("color-short");
@@ -140,90 +158,103 @@ const btnQuitarDiseno = document.getElementById("btn-quitar-diseno");
 let disenoPropioNombre = "";
 let disenoPropioDataUrl = "";
 
+function aplicarPatronVista(groupEl, estilo, fillSec) {
+  groupEl.innerHTML = "";
+  if (estilo === "bastones") {
+    [98, 132, 166].forEach((x) => {
+      groupEl.innerHTML += `<rect x="${x}" y="36" width="16" height="176" fill="${fillSec}" opacity="0.88"/>`;
+    });
+  } else if (estilo === "banda") {
+    groupEl.innerHTML = `<polygon points="88,40 112,40 198,176 198,212 176,212 88,68" fill="${fillSec}"/>`;
+  } else if (estilo === "franja") {
+    groupEl.innerHTML = `<rect x="124" y="38" width="32" height="174" fill="${fillSec}"/>`;
+  } else if (estilo === "bicolor") {
+    groupEl.innerHTML = `<rect x="140" y="32" width="60" height="180" fill="${fillSec}" opacity="0.85"/>`;
+  }
+}
+
 function actualizarBoceto() {
   const manga = sleeveSelect.value;
   const cuello = collarSelect.value;
   const estilo = styleSelect.value;
   const textura = textureSelect.value;
+  const llevaNombre = hasNameSelect.value === "si";
+  const llevaNum = hasNumSelect.value === "si";
 
-  const sleeveLeft = document.getElementById("sleeve-left");
-  const sleeveRight = document.getElementById("sleeve-right");
-  const cuffLeft = document.getElementById("cuff-left");
-  const cuffRight = document.getElementById("cuff-right");
+  const dMangaL = manga === "larga" ? "M72,44 L18,128 L42,144 L82,88 Z" : "M72,44 L30,90 L55,114 L82,88 Z";
+  const dMangaR = manga === "larga" ? "M208,44 L262,128 L238,144 L198,88 Z" : "M208,44 L250,90 L225,114 L198,88 Z";
+  const dPuñoL = manga === "larga" ? "M18,128 L29,135 L42,144 L31,137 Z" : "M30,90 L41,100 L55,114 L45,104 Z";
+  const dPuñoR = manga === "larga" ? "M262,128 L251,135 L238,144 L249,137 Z" : "M250,90 L239,100 L225,114 L235,104 Z";
 
-  if (manga === "larga") {
-    sleeveLeft.setAttribute("d", "M82,46 L18,136 L44,154 L92,94 Z");
-    sleeveRight.setAttribute("d", "M238,46 L302,136 L276,154 L228,94 Z");
-    cuffLeft.setAttribute("d", "M18,136 L30,145 L44,154 L32,146 Z");
-    cuffRight.setAttribute("d", "M302,136 L290,145 L276,154 L288,146 Z");
-  } else {
-    sleeveLeft.setAttribute("d", "M82,46 L36,96 L64,122 L92,94 Z");
-    sleeveRight.setAttribute("d", "M238,46 L284,96 L256,122 L228,94 Z");
-    cuffLeft.setAttribute("d", "M36,96 L48,108 L64,122 L53,111 Z");
-    cuffRight.setAttribute("d", "M284,96 L272,108 L256,122 L267,111 Z");
-  }
+  ["f-sleeve-l", "e-sleeve-l"].forEach((id) => document.getElementById(id).setAttribute("d", dMangaL));
+  ["f-sleeve-r", "e-sleeve-r"].forEach((id) => document.getElementById(id).setAttribute("d", dMangaR));
+  ["f-cuff-l", "e-cuff-l"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.setAttribute("d", dPuñoL);
+    el.setAttribute("fill", colorSec.value);
+  });
+  ["f-cuff-r", "e-cuff-r"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.setAttribute("d", dPuñoR);
+    el.setAttribute("fill", colorSec.value);
+  });
 
-  cuffLeft.setAttribute("fill", colorSec.value);
-  cuffRight.setAttribute("fill", colorSec.value);
-
-  const collarEl = document.getElementById("shirt-collar");
+  const fCollar = document.getElementById("f-collar");
   if (cuello === "v") {
-    collarEl.setAttribute("d", "M124,30 L160,64 L196,30 L182,30 L160,50 L138,30 Z");
+    fCollar.setAttribute("d", "M110,28 L140,58 L170,28 L158,28 L140,46 L122,28 Z");
   } else {
-    collarEl.setAttribute("d", "M122,30 Q160,52 198,30 Q160,64 122,30 Z");
+    fCollar.setAttribute("d", "M108,28 Q140,48 172,28 Q140,58 108,28 Z");
   }
-  collarEl.setAttribute("fill", colorSec.value);
+  fCollar.setAttribute("fill", colorSec.value);
+  document.getElementById("e-collar").setAttribute("fill", colorSec.value);
 
-  document.getElementById("grad-stop-1").setAttribute("stop-color", colorMain.value);
-  document.getElementById("grad-stop-2").setAttribute("stop-color", colorSec.value);
+  document.getElementById("gf-stop-1").setAttribute("stop-color", colorMain.value);
+  document.getElementById("gf-stop-2").setAttribute("stop-color", colorSec.value);
+  document.getElementById("ge-stop-1").setAttribute("stop-color", colorMain.value);
+  document.getElementById("ge-stop-2").setAttribute("stop-color", colorSec.value);
 
-  const shirtBase = document.getElementById("shirt-base");
-  if (estilo === "degrade") {
-    shirtBase.setAttribute("fill", "url(#grad-kit)");
-    sleeveLeft.setAttribute("fill", "url(#grad-kit)");
-    sleeveRight.setAttribute("fill", "url(#grad-kit)");
-  } else {
-    shirtBase.setAttribute("fill", colorMain.value);
-    sleeveLeft.setAttribute("fill", colorMain.value);
-    sleeveRight.setAttribute("fill", colorMain.value);
-  }
+  const fillCamiseta = estilo === "degrade" ? "url(#grad-frente)" : colorMain.value;
+  const fillEspalda = estilo === "degrade" ? "url(#grad-espalda)" : colorMain.value;
 
-  document.getElementById("short-base").setAttribute("fill", colorShort.value);
-  document.getElementById("short-trim-1").setAttribute("fill", colorSec.value);
-  document.getElementById("short-trim-2").setAttribute("fill", colorSec.value);
+  ["f-shirt", "f-sleeve-l", "f-sleeve-r"].forEach((id) => document.getElementById(id).setAttribute("fill", fillCamiseta));
+  ["e-shirt", "e-sleeve-l", "e-sleeve-r"].forEach((id) => document.getElementById(id).setAttribute("fill", fillEspalda));
 
-  const overlayPat = document.getElementById("shirt-overlay-pat");
-  overlayPat.setAttribute("opacity", textura === "diagonal" ? "0.9" : "0");
+  ["f-short", "e-short"].forEach((id) => document.getElementById(id).setAttribute("fill", colorShort.value));
+  ["f-short-t1", "f-short-t2", "e-short-t1", "e-short-t2"].forEach((id) => {
+    document.getElementById(id).setAttribute("fill", colorSec.value);
+  });
 
-  const previewTeam = document.getElementById("preview-team");
-  const previewNum = document.getElementById("preview-num");
-  previewTeam.textContent = (inputTeam.value || "MI EQUIPO").toUpperCase();
-  previewNum.textContent = inputNum.value || "10";
-  previewTeam.setAttribute("fill", colorText.value);
-  previewNum.setAttribute("fill", colorText.value);
-  document.getElementById("crest-badge").setAttribute("fill", colorText.value);
+  const opTex = textura === "diagonal" ? "0.9" : "0";
+  document.getElementById("f-tex").setAttribute("opacity", opTex);
+  document.getElementById("e-tex").setAttribute("opacity", opTex);
 
-  const patternGroup = document.getElementById("shirt-pattern");
-  patternGroup.innerHTML = "";
+  const textoNombre = (inputTeam.value || "MI EQUIPO").toUpperCase();
+  const textoNum = inputNum.value || "10";
 
-  if (estilo === "bastones") {
-    [108, 148, 188].forEach((x) => {
-      patternGroup.innerHTML += `<rect x="${x}" y="38" width="20" height="188" fill="${colorSec.value}" opacity="0.88"/>`;
-    });
-  } else if (estilo === "banda") {
-    patternGroup.innerHTML = `<polygon points="98,42 128,42 224,188 224,226 198,226 98,74" fill="${colorSec.value}"/>`;
-  } else if (estilo === "franja") {
-    patternGroup.innerHTML = `<rect x="140" y="40" width="40" height="186" fill="${colorSec.value}"/>`;
-  } else if (estilo === "bicolor") {
-    patternGroup.innerHTML = `<rect x="160" y="34" width="72" height="192" fill="${colorSec.value}" opacity="0.85"/>`;
-  }
+  const fNombre = document.getElementById("f-text-nombre");
+  const eNombre = document.getElementById("e-text-nombre");
+  const eNum = document.getElementById("e-text-num");
+
+  fNombre.textContent = llevaNombre ? textoNombre : "";
+  eNombre.textContent = llevaNombre ? textoNombre : "";
+  eNum.textContent = llevaNum ? textoNum : "";
+
+  fNombre.setAttribute("fill", colorText.value);
+  eNombre.setAttribute("fill", colorText.value);
+  eNum.setAttribute("fill", colorText.value);
+  document.getElementById("f-crest").setAttribute("fill", colorText.value);
+
+  aplicarPatronVista(document.getElementById("f-pattern"), estilo, colorSec.value);
+  aplicarPatronVista(document.getElementById("e-pattern"), estilo, colorSec.value);
 }
 
 [
   sleeveSelect, collarSelect, styleSelect, textureSelect,
-  colorMain, colorSec, colorShort, colorText, inputTeam, inputNum
+  hasNameSelect, hasNumSelect, colorMain, colorSec,
+  colorShort, colorText, inputTeam, inputNum
 ].forEach((el) => {
   el.addEventListener("input", actualizarBoceto);
+  el.addEventListener("change", actualizarBoceto);
 });
 
 if (inputDisenoPropio) {
@@ -251,79 +282,126 @@ if (btnQuitarDiseno) {
   });
 }
 
-function descargarImagenBoceto() {
-  const svgEl = document.getElementById("svg-kit");
-  const serializer = new XMLSerializer();
-  const svgStr = serializer.serializeToString(svgEl);
-  const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(svgBlob);
+function svgToImage(svgElement) {
+  return new Promise((resolve, reject) => {
+    const serializer = new XMLSerializer();
+    const svgStr = serializer.serializeToString(svgElement);
+    const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = (err) => {
+      URL.revokeObjectURL(url);
+      reject(err);
+    };
+    img.src = url;
+  });
+}
 
-  const img = new Image();
-  img.onload = () => {
+async function descargarImagenBocetoAltaCalidad() {
+  const svgFrente = document.getElementById("svg-frente");
+  const svgEspalda = document.getElementById("svg-espalda");
+
+  try {
+    const [imgFrente, imgEspalda] = await Promise.all([
+      svgToImage(svgFrente),
+      svgToImage(svgEspalda)
+    ]);
+
     const canvas = document.createElement("canvas");
-    canvas.width = 640;
-    canvas.height = 760;
+    canvas.width = 1600;
+    canvas.height = 1040;
     const ctx = canvas.getContext("2d");
 
     ctx.fillStyle = "#09090b";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = "#facc15";
-    ctx.font = "bold 26px Arial, sans-serif";
-    ctx.fillText("JG SPORTS - BOCETO DE PEDIDO", 36, 48);
+    ctx.font = "bold 36px Arial, sans-serif";
+    ctx.fillText("JG SPORTS — REFERENCIA DE DISEÑO (FRENTE Y ESPALDA)", 56, 66);
 
-    ctx.fillStyle = "#f4f4f5";
-    ctx.font = "16px Arial, sans-serif";
-    const extraInfo = disenoPropioNombre
-      ? `Manga: ${sleeveSelect.value} | Cuello: ${collarSelect.value} | Diseño propio: ${disenoPropioNombre}`
-      : `Manga: ${sleeveSelect.value} | Cuello: ${collarSelect.value} | Estilo: ${styleSelect.value}`;
-    ctx.fillText(extraInfo, 36, 78);
+    ctx.fillStyle = "#e4e4e7";
+    ctx.font = "22px Arial, sans-serif";
+    const llevaNombreTxt = hasNameSelect.value === "si" ? `Sí ("${inputTeam.value || "MI EQUIPO"}")` : "No";
+    const llevaNumTxt = hasNumSelect.value === "si" ? `Sí (ej. ${inputNum.value || "10"})` : "No";
+    ctx.fillText(
+      `Manga: ${sleeveSelect.value}  |  Cuello: ${collarSelect.value}  |  Estilo: ${styleSelect.value}  |  Nombre: ${llevaNombreTxt}  |  Número: ${llevaNumTxt}`,
+      56,
+      106
+    );
 
-    ctx.drawImage(img, 140, 96, 360, 420);
+    ctx.fillStyle = "#a1a1aa";
+    ctx.font = "19px Arial, sans-serif";
+    ctx.fillText(
+      "Nota: idea visual de referencia. Si lleva número y nombre, confirmar cantidad y talles correspondientes.",
+      56,
+      138
+    );
+
+    // Recuadros limpios para Frente y Espalda
+    ctx.fillStyle = "#111114";
+    ctx.fillRect(56, 168, 720, 790);
+    ctx.fillRect(824, 168, 720, 790);
+
+    ctx.fillStyle = "#facc15";
+    ctx.font = "bold 22px Arial, sans-serif";
+    ctx.fillText("VISTA FRENTE", 84, 206);
+    ctx.fillText("VISTA ESPALDA", 852, 206);
+
+    ctx.drawImage(imgFrente, 136, 224, 560, 680);
+    ctx.drawImage(imgEspalda, 904, 224, 560, 680);
 
     if (disenoPropioDataUrl) {
       const refImg = new Image();
       refImg.onload = () => {
+        ctx.fillStyle = "#18181c";
+        ctx.fillRect(56, 972, 1488, 54);
         ctx.fillStyle = "#facc15";
-        ctx.font = "bold 16px Arial, sans-serif";
-        ctx.fillText("Referencia subida por el cliente:", 36, 550);
-        ctx.drawImage(refImg, 36, 566, 150, 150);
+        ctx.font = "bold 18px Arial, sans-serif";
+        ctx.fillText(`Diseño / referencia subida por el cliente: ${disenoPropioNombre}`, 76, 1005);
+        ctx.drawImage(refImg, 1460, 976, 46, 46);
         guardarCanvasPng(canvas);
       };
       refImg.src = disenoPropioDataUrl;
     } else {
       guardarCanvasPng(canvas);
     }
-
-    URL.revokeObjectURL(url);
-  };
-  img.src = url;
+  } catch (e) {
+    console.error("Error al generar PNG:", e);
+  }
 }
 
 function guardarCanvasPng(canvas) {
   const link = document.createElement("a");
-  const equipoSlug = (inputTeam.value || "jg-sport").trim().toLowerCase().replace(/\s+/g, "-");
-  link.download = `boceto-${equipoSlug}.png`;
+  const slug = (inputTeam.value || "jg-sport").trim().toLowerCase().replace(/\s+/g, "-") || "jg-sport";
+  link.download = `boceto-jg-sports-${slug}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
 
-document.getElementById("btn-descargar-boceto").addEventListener("click", descargarImagenBoceto);
+document.getElementById("btn-descargar-boceto").addEventListener("click", descargarImagenBocetoAltaCalidad);
 const btnBajarPedido = document.getElementById("btn-bajar-imagen-pedido");
 if (btnBajarPedido) {
-  btnBajarPedido.addEventListener("click", descargarImagenBoceto);
+  btnBajarPedido.addEventListener("click", descargarImagenBocetoAltaCalidad);
 }
 
+// Al tocar "Consultar idea con la IA", NO asume cantidad ni cierra pedido: manda idea y pide que le pregunten
 document.getElementById("btn-enviar-diseno-ia").addEventListener("click", () => {
-  const refTxt = disenoPropioNombre ? ` y subí mi diseño propio (${disenoPropioNombre})` : "";
-  const msg = `Quiero cotizar 11 conjuntos: manga ${sleeveSelect.value}, cuello ${collarSelect.value}, estilo ${styleSelect.value}, color base ${colorMain.value}, detalles ${colorSec.value}, short ${colorShort.value}, texto "${inputTeam.value}" N° ${inputNum.value}${refTxt}.`;
-  document.getElementById("asistente").scrollIntoView({ behavior: "smooth" });
+  const llevaNombre = hasNameSelect.value === "si" ? `sí ("${inputTeam.value || "MI EQUIPO"}")` : "no";
+  const llevaNum = hasNumSelect.value === "si" ? `sí (ej. ${inputNum.value || "10"})` : "no";
+  const refTxt = disenoPropioNombre ? ` y subí mi propio diseño (${disenoPropioNombre})` : "";
+
+  const msg = `Armé una idea visual en el boceto (frente y espalda): manga ${sleeveSelect.value}, cuello ${collarSelect.value}, estilo ${styleSelect.value}, colores base ${colorMain.value}, detalles ${colorSec.value}, short ${colorShort.value}, texto ${colorText.value}; ¿lleva nombre? ${llevaNombre}; ¿lleva número? ${llevaNum}${refTxt}. Todavía no cerré cantidad ni tipo de prenda: preguntame qué quiero hacer y qué datos necesitás.`;
+  irASeccion("asistente");
   enviarMensajeIA(msg);
 });
 
 actualizarBoceto();
 
-// 5. CHAT CON RESPALDO INTELIGENTE SI /api/chat NO ESTÁ ACTIVO
+// 6. CHAT CON RESPALDO QUE PREGUNTA EN VEZ DE ASUMIR PEDIDO CERRADO
 const chatMessages = document.getElementById("chat-messages");
 const chatForm = document.getElementById("chat-form");
 const chatInput = document.getElementById("chat-input");
@@ -336,59 +414,63 @@ function formatoPesos(num) {
 
 function cotizarRespaldoLocal(texto) {
   const limpio = texto.toLowerCase();
+  const esSoloIdea = limpio.includes("idea visual") || limpio.includes("todavía no cerré");
   const matchCant = limpio.match(/\b(\d{1,3})\b/);
-  const cant = matchCant ? parseInt(matchCant[1], 10) : 10;
-  const diseno = limpio.includes("diseño propio") || limpio.includes("ya tengo diseño") ? 0 : 5000;
+  const tieneNumeroExplicitamente = /\b\d{1,3}\s*(conjuntos|camisetas|remeras|pantalones|shorts|banderas|unidades|u\b|somos\s+\d+)/i.test(limpio);
+  const cant = !esSoloIdea && matchCant ? parseInt(matchCant[1], 10) : 10;
 
   let unitario = 16000;
   let tipoPrenda = "conjuntos manga corta";
-  let preguntoManga = !limpio.includes("manga corta") && !limpio.includes("manga larga");
-
-  if (limpio.includes("manga larga") && (limpio.includes("conjunto") || !limpio.includes("camiseta"))) {
+  if (limpio.includes("manga larga") && !limpio.includes("camiseta") && !limpio.includes("remera")) {
     unitario = 20000;
     tipoPrenda = "conjuntos manga larga";
-  } else if (limpio.includes("manga larga") && limpio.includes("camiseta")) {
+  } else if (limpio.includes("manga larga") && (limpio.includes("camiseta") || limpio.includes("remera"))) {
     unitario = 15000;
     tipoPrenda = "camisetas manga larga";
   } else if (limpio.includes("camiseta") || limpio.includes("remera")) {
-    unitario = limpio.includes("manga larga") ? 15000 : 12000;
-    tipoPrenda = limpio.includes("manga larga") ? "camisetas manga larga" : "camisetas manga corta";
+    unitario = 12000;
+    tipoPrenda = "camisetas manga corta";
   } else if (limpio.includes("pantalon") || limpio.includes("pantalón") || limpio.includes("short")) {
     unitario = 8000;
-    tipoPrenda = "pantalones/shorts";
-    preguntoManga = false;
+    tipoPrenda = "pantalones / shorts";
   }
 
+  if (esSoloIdea && !tieneNumeroExplicitamente) {
+    return `Tomé tu boceto como idea de referencia (no asumo cantidad ni pedido cerrado). Para armarlo bien, decime:
+1. ¿Querés hacer conjunto, solo camiseta/remera, solo pantalón/short o bandera?
+2. Si es ropa, ¿preferís manga corta o manga larga?
+3. ¿Cuántas unidades son? (Mínimo 10 unidades en ropa deportiva).
+4. ¿Querés que lleven número y nombre? Si llevan, hay que aclararlo junto con los talles de cada prenda (y si hay XXXL o más, llevan +$4.000).
+5. ¿Ya tenés diseño propio o necesitás diseño ($5.000)?
+
+[PEDIDO_WA]hola, quiero hacer un conjunto[/PEDIDO_WA]`;
+  }
+
+  const diseno = limpio.includes("diseño propio") || limpio.includes("ya tengo diseño") ? 0 : 5000;
   const esRopa = !limpio.includes("bandera");
   const avisoMinimo = esRopa && cant < 10
-    ? `Atención: el mínimo en ropa deportiva es de 10 unidades (cálculo orientativo para ${cant} u.).\n`
+    ? `Recordá que en ropa deportiva el mínimo es de 10 unidades (cálculo orientativo sobre ${cant} u.).\n`
     : "";
 
   const subtotal = cant * unitario;
   const total = subtotal + diseno;
   const sena = total * 0.5;
-
-  const extraPregunta = preguntoManga
-    ? "¿Querés que sea manga corta ($16.000 el conjunto) o manga larga ($20.000)? También decime qué talles necesitás y si tenés diseño propio o querés diseño ($5.000)."
-    : "Decime qué talles necesitás y si tenés diseño propio o querés diseño ($5.000) para dejarlo listo para WhatsApp.";
-
   const disenoTxt = diseno === 0 ? "Sin costo (diseño propio)" : formatoPesos(diseno);
-  const bocetoTxt = disenoPropioNombre ? `Diseño propio: ${disenoPropioNombre}` : "Boceto armado en la web";
 
-  return `${avisoMinimo}Detalle estimado (${cant} ${tipoPrenda} a ${formatoPesos(unitario)} c/u):
+  return `${avisoMinimo}Referencia calculada (${cant} ${tipoPrenda} a ${formatoPesos(unitario)} c/u):
 • Prendas: ${formatoPesos(subtotal)}
 • Diseño: ${disenoTxt}
 • Total estimado: ${formatoPesos(total)}
 • Seña (50%): ${formatoPesos(sena)}
 • Entrega: 10 a 15 días
 
-${extraPregunta}
+¿Querés manga corta o manga larga? También decime si querés número y nombre (aclarando con los talles de cada prenda) y si necesitás diseño ($5.000) o ya tenés diseño propio.
 
 [PEDIDO_WA]hola, quiero hacer un conjunto
-- Cantidad: ${cant} ${tipoPrenda}
-- ${bocetoTxt}
+- Detalle: ${cant} ${tipoPrenda}
 - Total estimado: ${formatoPesos(total)} (Seña 50%: ${formatoPesos(sena)})
-- Entrega: 10 a 15 días[/PEDIDO_WA]`;
+- Entrega: 10 a 15 días
+- Aclarar talles y si lleva número/nombre[/PEDIDO_WA]`;
 }
 
 function agregarBurbuja(texto, clase) {
@@ -406,7 +488,6 @@ function aplicarRespuestaChat(rawReply) {
   if (matchWA) {
     const textoPedido = encodeURIComponent(matchWA[1].trim());
     document.getElementById("wa-link-1").href = `https://wa.me/5491168615967?text=${textoPedido}`;
-    document.getElementById("wa-link-2").href = `https://wa.me/5491134839069?text=${textoPedido}`;
     waBox.classList.remove("hidden");
     respuestaLimpia = respuestaLimpia.replace(matchWA[0], "").trim();
   }
@@ -421,7 +502,7 @@ async function enviarMensajeIA(textoUsuario) {
 
   const loadingDiv = document.createElement("div");
   loadingDiv.className = "msg msg-bot";
-  loadingDiv.textContent = "Armando respuesta...";
+  loadingDiv.textContent = "Pensando...";
   chatMessages.appendChild(loadingDiv);
   chatMessages.scrollTop = chatMessages.scrollHeight;
 
