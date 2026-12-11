@@ -3,87 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JG Sport | Indumentaria Deportiva Personalizada y Banderas</title>
+  <title>JG SPORTS | Indumentaria Deportiva Personalizada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- ENTRADA DE CARGA CON VIDEO -->
+  <div id="intro-overlay" class="intro-overlay" aria-label="Entrada JG Sports">
+    <video id="intro-video" src="img/Forming_logo_with_text_d6022f22.mp4" autoplay muted playsinline></video>
+    <button id="skip-intro" type="button" class="skip-intro">Entrar →</button>
+  </div>
+
+  <!-- NAVBAR -->
   <header class="navbar">
     <a href="#inicio" class="brand">
-      <img src="img/logo.png" alt="JG Sport Logo" class="nav-logo" />
-      <span>JG <strong>SPORT</strong></span>
+      <img src="img/logo.png" alt="JG Sports" class="nav-logo" />
+      <span class="brand-name">JG <span>SPORTS</span></span>
     </a>
     <nav class="nav-links">
       <a href="#trabajos">Trabajos</a>
       <a href="#precios">Precios</a>
-      <a href="#talles">Guía de Talles</a>
-      <a href="#disenador">Armá tu Diseño</a>
-      <a href="#asistente" class="btn-nav">Cotizar con IA</a>
+      <a href="#talles">Talles</a>
+      <a href="#disenador">Boceto</a>
+      <a href="#asistente" class="nav-cta">Asistente IA</a>
     </nav>
   </header>
 
+  <!-- HERO -->
   <section id="inicio" class="hero">
-    <div class="hero-content">
-      <img src="img/logo.png" alt="JG Sport" class="hero-logo" />
-      <span class="badge-hero">100% PERSONALIZADO A PEDIDO</span>
-      <h1>CALIDAD QUE SE VE,<br /><span>PASIÓN QUE SE LLEVA</span></h1>
-      <p>
-        Conjuntos de fútbol, camisetas, shorts/pantalones deportivos y banderas sublimadas de alta calidad para clubes, barrios y equipos.
-      </p>
-      <div class="hero-buttons">
-        <a href="#asistente" class="btn btn-primary">Armar pedido con Asistente IA</a>
-        <a href="#trabajos" class="btn btn-outline">Ver trabajos realizados</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">INDUMENTARIA DEPORTIVA A PEDIDO · BANDERAS</p>
+        <h1>LOS MEJORES<br /><span>EN CONJUNTOS</span></h1>
+        <p class="hero-desc">
+          Fabricación personalizada para equipos, clubes y barrios. Conjuntos, camisetas, pantalones/shorts y banderas sublimadas con entrega de 10 a 15 días.
+        </p>
+        <div class="hero-actions">
+          <a href="#asistente" class="btn btn-red">Cotizar con IA</a>
+          <a href="#trabajos" class="btn btn-ghost">Ver trabajos</a>
+        </div>
+        <dl class="hero-specs">
+          <div><dt>Mínimo ropa</dt><dd>10 unidades</dd></div>
+          <div><dt>Seña inicial</dt><dd>50%</dd></div>
+          <div><dt>Diseño</dt><dd>$5.000</dd></div>
+          <div><dt>Entrega</dt><dd>10–15 días</dd></div>
+        </dl>
       </div>
-      <div class="condiciones-strip">
-        <div><strong>Mínimo ropa:</strong> 10 unidades</div>
-        <div><strong>Seña:</strong> 50% para iniciar</div>
-        <div><strong>Diseño:</strong> $5.000</div>
-        <div><strong>Entrega:</strong> 10 a 15 días</div>
+      <div class="hero-visual">
+        <img src="img/logo.png" alt="Logo JG Sports" class="hero-logo-card" />
       </div>
     </div>
   </section>
 
+  <!-- GALERÍA -->
   <section id="trabajos" class="section">
     <div class="container">
-      <h2 class="section-title">TRABAJOS <span>REALIZADOS</span></h2>
-      <p class="section-subtitle">
-        Muestras de trabajos y diseños hechos por JG Sport. Todo se fabrica personalizado según tu equipo.
-      </p>
+      <div class="section-head">
+        <p class="eyebrow">PORTFOLIO REAL</p>
+        <h2>TRABAJOS REALIZADOS</h2>
+        <p>Diseños personalizados hechos a pedido. Tocá cualquier prenda para ampliarla o consultarla.</p>
+      </div>
 
-      <div class="filtros">
-        <button class="filtro-btn active" data-filtro="todos">Todos</button>
-        <button class="filtro-btn" data-filtro="camisetas">Camisetas</button>
-        <button class="filtro-btn" data-filtro="conjuntos">Conjuntos / Mockups</button>
-        <button class="filtro-btn" data-filtro="shorts">Shorts / Pantalones</button>
-        <button class="filtro-btn" data-filtro="banderas">Banderas</button>
+      <div class="filtros" role="tablist" aria-label="Filtrar trabajos">
+        <button class="filtro-btn active" type="button" data-filtro="todos">Todos</button>
+        <button class="filtro-btn" type="button" data-filtro="camisetas">Camisetas</button>
+        <button class="filtro-btn" type="button" data-filtro="conjuntos">Conjuntos</button>
+        <button class="filtro-btn" type="button" data-filtro="shorts">Pantalones / Shorts</button>
+        <button class="filtro-btn" type="button" data-filtro="banderas">Banderas</button>
       </div>
 
       <div id="galeria-grid" class="galeria-grid"></div>
+      <p id="galeria-vacia" class="galeria-vacia hidden">No hay trabajos cargados en esta categoría todavía.</p>
     </div>
   </section>
 
-  <section id="precios" class="section section-dark">
+  <!-- PRECIOS -->
+  <section id="precios" class="section section-surface">
     <div class="container">
-      <h2 class="section-title">LISTA DE <span>PRECIOS</span></h2>
-      <p class="section-subtitle">Precios por unidad. En indumentaria deportiva el mínimo es de 10 unidades por pedido.</p>
+      <div class="section-head">
+        <p class="eyebrow">VALORES VIGENTES</p>
+        <h2>PRECIOS Y CONDICIONES</h2>
+        <p>Indumentaria deportiva con mínimo de 10 unidades. Seña del 50%, diseño $5.000 y entrega en 10 a 15 días.</p>
+      </div>
 
       <div class="precios-grid">
-        <div class="precio-card">
-          <h3>ROPA DEPORTIVA (MÍN. 10 U.)</h3>
+        <article class="panel">
+          <div class="panel-header">
+            <h3>ROPA DEPORTIVA</h3>
+            <span>Mín. 10 u.</span>
+          </div>
           <ul class="lista-precios">
-            <li><span>Conjunto Manga Corta</span><strong>$16.000</strong></li>
-            <li><span>Conjunto Manga Larga</span><strong>$20.000</strong></li>
-            <li><span>Camiseta Manga Corta</span><strong>$12.000</strong></li>
-            <li><span>Camiseta Manga Larga</span><strong>$15.000</strong></li>
+            <li><span>Conjunto manga corta</span><strong>$16.000</strong></li>
+            <li><span>Conjunto manga larga</span><strong>$20.000</strong></li>
+            <li><span>Camiseta manga corta</span><strong>$12.000</strong></li>
+            <li><span>Camiseta manga larga</span><strong>$15.000</strong></li>
             <li><span>Short solo / Pantalón</span><strong>$8.000</strong></li>
           </ul>
-          <div class="nota-precio">
-            ★ Talles especiales (XXXL en adelante): <strong>+$4.000</strong> por prenda.
-          </div>
-        </div>
+          <p class="panel-note">Talles especiales (XXXL o más): <strong>+$4.000</strong> por prenda.</p>
+        </article>
 
-        <div class="precio-card">
-          <h3>BANDERAS SUBLIMADAS</h3>
-          <ul class="lista-precios lista-banderas">
+        <article class="panel">
+          <div class="panel-header">
+            <h3>BANDERAS SUBLIMADAS</h3>
+            <span>1,50 m alto</span>
+          </div>
+          <ul class="lista-precios compacta">
             <li><span>1 x 1,50 m</span><strong>$25.000</strong></li>
             <li><span>2 x 1,50 m</span><strong>$35.000</strong></li>
             <li><span>3 x 1,50 m</span><strong>$45.000</strong></li>
@@ -95,45 +121,30 @@
             <li><span>9 x 1,50 m</span><strong>$105.000</strong></li>
             <li><span>10 x 1,50 m</span><strong>$115.000</strong></li>
           </ul>
-          <div class="nota-precio">
-            ★ Diseños exclusivos y sublimación de alta calidad.
-          </div>
-        </div>
-      </div>
-
-      <div class="reglas-box">
-        <div class="regla-item">
-          <h4>1. Costo de Diseño</h4>
-          <p>El diseño tiene un valor de <strong>$5.000</strong>.</p>
-        </div>
-        <div class="regla-item">
-          <h4>2. Seña del 50%</h4>
-          <p>Se trabaja con <strong>50% de seña</strong> para arrancar y el resto en la entrega.</p>
-        </div>
-        <div class="regla-item">
-          <h4>3. Entrega en 10 a 15 días</h4>
-          <p>La entrega demora de <strong>10 a 15 días</strong> una vez confirmado el pedido.</p>
-        </div>
+          <p class="panel-note">Diseños exclusivos y sublimación de alta definición.</p>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- GUÍA DE TALLES -->
   <section id="talles" class="section">
     <div class="container">
-      <h2 class="section-title">GUÍA DE <span>TALLES</span></h2>
-      <p class="section-subtitle">Medidas en centímetros (Ancho x Largo).</p>
+      <div class="section-head">
+        <p class="eyebrow">MEDIDAS EN CM</p>
+        <h2>GUÍA DE TALLES</h2>
+        <p>Ancho de axila a axila y largo total de la prenda.</p>
+      </div>
 
-      <div class="talles-layout">
-        <div class="talles-tablas">
+      <div class="talles-grid">
+        <div>
           <div class="talles-tabs">
-            <button class="tab-talle active" data-tabla="adultos">Adultos (S a XXXL)</button>
-            <button class="tab-talle" data-tabla="ninos">Niños / Juvenil (2 a 16)</button>
+            <button class="tab-talle active" type="button" data-tabla="adultos">Adultos (S–XXXL)</button>
+            <button class="tab-talle" type="button" data-tabla="ninos">Numerados (2–16)</button>
           </div>
 
           <table id="tabla-adultos" class="tabla-medidas">
-            <thead>
-              <tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr>
-            </thead>
+            <thead><tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr></thead>
             <tbody>
               <tr><td><strong>XXXL</strong></td><td>64</td><td>88</td></tr>
               <tr><td><strong>XXL</strong></td><td>61</td><td>84</td></tr>
@@ -145,9 +156,7 @@
           </table>
 
           <table id="tabla-ninos" class="tabla-medidas hidden">
-            <thead>
-              <tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr>
-            </thead>
+            <thead><tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr></thead>
             <tbody>
               <tr><td><strong>16</strong></td><td>49</td><td>68</td></tr>
               <tr><td><strong>14</strong></td><td>47</td><td>65</td></tr>
@@ -161,102 +170,123 @@
           </table>
         </div>
 
-        <div class="talles-imagen">
-          <img src="img/medidas.png" alt="Medidas de camisetas JG Sport" />
+        <div class="talles-ref">
+          <img src="img/medidas.png" alt="Guía visual de medidas JG Sports" />
         </div>
       </div>
     </div>
   </section>
 
-  <section id="disenador" class="section section-dark">
+  <!-- BOCETO INTERACTIVO -->
+  <section id="disenador" class="section section-surface">
     <div class="container">
-      <h2 class="section-title">ARMÁ TU <span>BOCETO</span></h2>
-      <p class="section-subtitle">Probá colores y estilos para tu equipo y pasale la idea a la IA para cotizar.</p>
+      <div class="section-head">
+        <p class="eyebrow">PRUEBA RÁPIDA</p>
+        <h2>ARMÁ TU BOCETO</h2>
+        <p>Combiná colores y estilos para pasarle una referencia clara al asistente.</p>
+      </div>
 
-      <div class="disenador-box">
-        <div class="preview-camiseta">
-          <svg id="svg-kit" viewBox="0 0 300 340" width="260" height="300">
-            <path id="shirt-base" d="M75,40 L115,25 Q150,42 185,25 L225,40 L265,95 L235,120 L215,95 L215,220 L85,220 L85,95 L65,120 L35,95 Z" fill="#111111" stroke="#444" stroke-width="2"/>
+      <div class="disenador-grid">
+        <div class="preview-box">
+          <svg id="svg-kit" viewBox="0 0 300 340" width="250" height="290">
+            <path id="shirt-base" d="M75,40 L115,25 Q150,42 185,25 L225,40 L265,95 L235,120 L215,95 L215,220 L85,220 L85,95 L65,120 L35,95 Z" fill="#141414" stroke="#333" stroke-width="2" />
             <g id="shirt-pattern"></g>
-            <path id="shirt-collar" d="M115,25 Q150,45 185,25 Q150,55 115,25 Z" fill="#dc2626"/>
-            <path id="short-base" d="M90,230 L210,230 L225,325 L160,325 L150,285 L140,325 L75,325 Z" fill="#111111" stroke="#444" stroke-width="2"/>
-            <rect id="short-trim" x="77" y="315" width="62" height="8" fill="#dc2626"/>
-            <rect id="short-trim-2" x="161" y="315" width="62" height="8" fill="#dc2626"/>
-            <text id="preview-team" x="150" y="105" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="14" font-weight="bold">MI EQUIPO</text>
-            <text id="preview-num" x="150" y="165" text-anchor="middle" fill="#facc15" font-family="Arial Black, sans-serif" font-size="44" font-weight="bold">10</text>
+            <path id="shirt-collar" d="M115,25 Q150,45 185,25 Q150,55 115,25 Z" fill="#ef4444" />
+            <path id="short-base" d="M90,230 L210,230 L225,325 L160,325 L150,285 L140,325 L75,325 Z" fill="#141414" stroke="#333" stroke-width="2" />
+            <rect id="short-trim" x="77" y="315" width="62" height="8" fill="#ef4444" />
+            <rect id="short-trim-2" x="161" y="315" width="62" height="8" fill="#ef4444" />
+            <text id="preview-team" x="150" y="105" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="800" letter-spacing="1">MI EQUIPO</text>
+            <text id="preview-num" x="150" y="166" text-anchor="middle" fill="#facc15" font-family="Barlow Condensed, sans-serif" font-size="48" font-weight="800">10</text>
           </svg>
         </div>
 
-        <div class="controles-diseno">
-          <label>Estilo de camiseta:
+        <div class="controles-box">
+          <label>Estilo
             <select id="design-style">
-              <option value="lisa">Lisa clásica</option>
+              <option value="lisa">Lisa</option>
               <option value="bastones">Bastones verticales</option>
               <option value="banda">Banda cruzada</option>
               <option value="franja">Franja central</option>
             </select>
           </label>
-
-          <div class="colores-row">
-            <label>Color Principal <input type="color" id="color-main" value="#111111" /></label>
-            <label>Color Secundario <input type="color" id="color-sec" value="#dc2626" /></label>
-            <label>Color Short <input type="color" id="color-short" value="#111111" /></label>
-            <label>Color Texto/N° <input type="color" id="color-text" value="#facc15" /></label>
+          <div class="colores-grid">
+            <label>Camiseta <input type="color" id="color-main" value="#141414" /></label>
+            <label>Detalles <input type="color" id="color-sec" value="#ef4444" /></label>
+            <label>Short <input type="color" id="color-short" value="#141414" /></label>
+            <label>Números <input type="color" id="color-text" value="#facc15" /></label>
           </div>
-
-          <div class="textos-row">
-            <input type="text" id="input-team" placeholder="Nombre del equipo o sponsor" maxlength="18" value="MI EQUIPO" />
+          <div class="textos-grid">
+            <input type="text" id="input-team" placeholder="Nombre del equipo" maxlength="18" value="MI EQUIPO" />
             <input type="text" id="input-num" placeholder="N°" maxlength="2" value="10" />
           </div>
-
-          <button id="btn-enviar-diseno-ia" class="btn btn-primary">Cotizar este diseño con la IA</button>
+          <button id="btn-enviar-diseno-ia" type="button" class="btn btn-red">Enviar boceto a la IA</button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ASISTENTE IA -->
   <section id="asistente" class="section">
     <div class="container">
-      <h2 class="section-title">ASISTENTE IA <span>JG SPORT</span></h2>
-      <p class="section-subtitle">
-        Consultá dudas o pedí tu presupuesto y dejá listo el mensaje para mandar por WhatsApp.
-      </p>
+      <div class="section-head">
+        <p class="eyebrow">CONSULTAS Y PRESUPUESTOS</p>
+        <h2>ASISTENTE JG SPORTS</h2>
+        <p>Preguntá dudas, calculá totales y dejá armado el mensaje directo para WhatsApp.</p>
+      </div>
 
-      <div class="chat-container">
+      <div class="chat-box">
         <div id="chat-messages" class="chat-messages">
           <div class="msg msg-bot">
-            ¡Hola! Soy el asistente de <strong>JG Sport</strong>. Decime qué necesitás (conjuntos, camisetas, shorts/pantalones o banderas), cantidades y si necesitás diseño, así te calculo el precio y te preparo el mensaje para WhatsApp.
+            Hola, soy el asistente de <strong>JG Sports</strong>. Contame qué necesitás (conjuntos, camisetas, pantalones/shorts o banderas), cantidades y si necesitás diseño.
           </div>
         </div>
 
-        <div id="wa-action-box" class="wa-action-box hidden">
-          <p>¡Mensaje listo para enviar por WhatsApp!</p>
-          <div class="wa-buttons">
-            <a id="wa-link-1" href="#" target="_blank" class="btn-wa">WhatsApp 1 (11 6861-5967)</a>
-            <a id="wa-link-2" href="#" target="_blank" class="btn-wa btn-wa-alt">WhatsApp 2 (11 3483-9069)</a>
+        <div id="wa-action-box" class="wa-box hidden">
+          <span>Mensaje listo para enviar:</span>
+          <div class="wa-links">
+            <a id="wa-link-1" href="https://wa.me/5491168615967?text=hola%2C%20quiero%20hacer%20un%20conjunto" target="_blank" rel="noopener noreferrer">WhatsApp 11 6861-5967</a>
+            <a id="wa-link-2" href="https://wa.me/5491134839069?text=hola%2C%20quiero%20hacer%20un%20conjunto" target="_blank" rel="noopener noreferrer">WhatsApp 11 3483-9069</a>
           </div>
         </div>
 
         <form id="chat-form" class="chat-form">
-          <input type="text" id="chat-input" placeholder="Escribí tu consulta o pedido acá..." required />
-          <button type="submit" class="btn btn-primary">Enviar</button>
+          <input type="text" id="chat-input" placeholder="Ej: quiero hacer conjuntos para mi equipo somos 11..." required />
+          <button type="submit" class="btn btn-red">Enviar</button>
         </form>
       </div>
     </div>
   </section>
 
+  <!-- BOTÓN CIRCULAR FLOTANTE DE WHATSAPP -->
+  <a
+    href="https://wa.me/5491168615967?text=hola%2C%20quiero%20hacer%20un%20conjunto"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Contactar por WhatsApp al 1168615967"
+    title="WhatsApp JG Sports (11 6861-5967)"
+  >
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M16.03 2C8.31 2 2.04 8.27 2.04 15.99c0 2.47.65 4.88 1.88 7.01L2 30l7.21-1.89a13.92 13.92 0 0 0 6.82 1.74h.01c7.72 0 13.99-6.27 13.99-13.99 0-3.74-1.46-7.25-4.1-9.9A13.9 13.9 0 0 0 16.03 2zm8.22 20.1c-.34.97-2.01 1.85-2.77 1.97-.71.11-1.61.16-2.6-.16-.6-.19-1.37-.45-2.35-.87-4.13-1.78-6.83-5.94-7.04-6.22-.21-.28-1.68-2.23-1.68-4.26s1.06-3.02 1.44-3.44c.38-.41.82-.51 1.1-.51.27 0 .55 0 .79.01.25.01.59-.1.93.7.34.82 1.17 2.85 1.27 3.06.1.21.17.45.03.72-.14.28-.21.45-.41.69-.21.24-.44.54-.62.72-.21.21-.42.44-.18.85.24.41 1.07 1.76 2.3 2.85 1.58 1.41 2.91 1.85 3.32 2.05.41.21.65.17.89-.1.24-.27 1.03-1.2 1.3-1.62.27-.41.55-.34.93-.21.38.14 2.39 1.13 2.8 1.33.41.21.69.31.79.48.1.17.1 1-.24 1.97z" />
+    </svg>
+  </a>
+
   <footer class="footer">
-    <img src="img/logo.png" alt="JG Sport" class="footer-logo" />
-    <p>JG Sport — Indumentaria Deportiva Personalizada & Banderas Sublimadas</p>
-    <p class="footer-phones">WhatsApp: 11 6861-5967 / 11 3483-9069</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/logo.png" alt="JG Sports" />
+        <span>JG SPORTS · Indumentaria Deportiva y Banderas</span>
+      </div>
+      <p>WhatsApp: 11 6861-5967 / 11 3483-9069 · Seña 50% · Entrega 10 a 15 días</p>
+    </div>
   </footer>
 
   <div id="modal-foto" class="modal hidden">
-    <div class="modal-content">
-      <span id="modal-close" class="modal-close">&times;</span>
+    <div class="modal-card">
+      <button id="modal-close" type="button" class="modal-close" aria-label="Cerrar">&times;</button>
       <img id="modal-img" src="" alt="" />
       <h3 id="modal-title"></h3>
-      <button id="modal-cotizar" class="btn btn-primary">Consultar algo similar en la IA</button>
+      <button id="modal-cotizar" type="button" class="btn btn-red">Consultar algo similar</button>
     </div>
   </div>
 
